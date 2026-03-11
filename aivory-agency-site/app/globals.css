@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0b0f14;
+}
+
+body {
+  font-family: var(--font-inter), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+::selection {
+  background: rgba(195, 255, 58, 0.22);
+  color: #f8fafc;
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .surface {
+    @apply border border-white/10 bg-[#121821]/80 backdrop-blur-xl;
+  }
+
+  .card-premium {
+    @apply rounded-[28px] border border-white/10 bg-[#161F2B]/80 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl;
+  }
+
+  .text-muted {
+    @apply text-[#94A3B8];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full border border-[#C3FF3A]/40 bg-[linear-gradient(135deg,#C3FF3A_0%,#7C3AED_100%)] px-5 py-3 text-sm font-semibold text-[#0B0F14] shadow-[0_0_0_1px_rgba(255,255,255,0.05),0_12px_30px_rgba(124,58,237,0.24)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_18px_44px_rgba(124,58,237,0.32)];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-[#B8F34B];
+  }
+
+  .glow-ring {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 10px 40px rgba(56, 189, 248, 0.08),
+      0 10px 60px rgba(124, 58, 237, 0.12);
+  }
+}
