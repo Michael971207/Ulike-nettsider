@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-blush text-ink antialiased;
+  background-image: radial-gradient(circle at top left, rgba(245,212,216,0.68), transparent 36%), radial-gradient(circle at top right, rgba(221,232,221,0.85), transparent 30%), linear-gradient(180deg, #fffdfc 0%, #fff6f4 100%);
+}
+
+.container-shell {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.section-pad {
+  @apply py-16 md:py-24;
+}
+
+.card-soft {
+  @apply rounded-[28px] border border-white/70 bg-white/80 shadow-soft backdrop-blur;
+}
+
+.button-primary {
+  @apply inline-flex items-center justify-center rounded-full bg-plum px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-berry;
+}
+
+.button-secondary {
+  @apply inline-flex items-center justify-center rounded-full border border-plum/10 bg-white px-5 py-3 text-sm font-semibold text-plum transition duration-300 hover:-translate-y-0.5 hover:border-plum/20;
+}
+
+.flower-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.flower-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(35, 22, 29, 0.10) 100%);
+  pointer-events: none;
+}
