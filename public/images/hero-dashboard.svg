@@ -1,0 +1,28 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" rx="40" fill="#10161F"/>
+  <circle cx="980" cy="140" r="180" fill="#C3D83A" fill-opacity="0.14"/>
+  <circle cx="230" cy="740" r="220" fill="#C3D83A" fill-opacity="0.08"/>
+  <rect x="120" y="110" width="960" height="680" rx="32" fill="#121821" stroke="#283242"/>
+  <rect x="160" y="150" width="880" height="70" rx="18" fill="#171F2B"/>
+  <circle cx="210" cy="185" r="8" fill="#C3D83A"/>
+  <circle cx="240" cy="185" r="8" fill="#334050"/>
+  <circle cx="270" cy="185" r="8" fill="#334050"/>
+  <rect x="760" y="173" width="220" height="24" rx="12" fill="#202A37"/>
+  <rect x="180" y="270" width="360" height="290" rx="24" fill="#171F2B"/>
+  <rect x="200" y="298" width="150" height="18" rx="9" fill="#C3D83A" fill-opacity="0.9"/>
+  <rect x="200" y="340" width="250" height="24" rx="12" fill="#F5F7FA" fill-opacity="0.92"/>
+  <rect x="200" y="376" width="290" height="16" rx="8" fill="#728093" fill-opacity="0.7"/>
+  <rect x="200" y="404" width="255" height="16" rx="8" fill="#728093" fill-opacity="0.45"/>
+  <rect x="200" y="454" width="130" height="42" rx="21" fill="#C3D83A"/>
+  <rect x="350" y="454" width="130" height="42" rx="21" fill="#202A37"/>
+  <rect x="580" y="270" width="420" height="170" rx="24" fill="#171F2B"/>
+  <rect x="610" y="305" width="170" height="18" rx="9" fill="#F5F7FA" fill-opacity="0.92"/>
+  <rect x="610" y="338" width="250" height="14" rx="7" fill="#728093" fill-opacity="0.55"/>
+  <rect x="610" y="370" width="340" height="30" rx="15" fill="#202A37"/>
+  <rect x="180" y="590" width="260" height="120" rx="24" fill="#171F2B"/>
+  <rect x="470" y="590" width="260" height="120" rx="24" fill="#171F2B"/>
+  <rect x="760" y="590" width="240" height="120" rx="24" fill="#171F2B"/>
+  <rect x="610" y="470" width="390" height="82" rx="24" fill="#C3D83A" fill-opacity="0.12" stroke="#C3D83A" stroke-opacity="0.6"/>
+  <rect x="640" y="499" width="185" height="18" rx="9" fill="#F5F7FA"/>
+  <rect x="640" y="528" width="300" height="12" rx="6" fill="#8793A3" fill-opacity="0.6"/>
+</svg>
