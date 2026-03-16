@@ -6,21 +6,35 @@ import CurrencySwitcher from '@/components/CurrencySwitcher';
 import { packages } from '@/lib/siteData';
 
 const comparison = [
+  ['Best for', 'Solo founders, local services, lean launches', 'Growing businesses, agencies, stronger digital presence', 'Established brands, premium services, deeper structure'],
   ['Pages', '1–3 pages', '5–10 pages', 'Custom scope'],
-  ['Design style', 'Brand-tailored template', 'Semi-custom premium', 'Custom layout'],
-  ['Booking/contact flow', 'Basic contact', 'Stronger CTA flow', 'Advanced inquiry flow'],
-  ['SEO setup', 'Basic', 'Basic on-page', 'Project-based'],
+  ['Design style', 'Clean premium template setup', 'Semi-custom premium build', 'Custom layout and brand direction'],
+  ['Conversion flow', 'Clear contact CTA', 'Stronger inquiry and trust flow', 'Advanced inquiry flow and service positioning'],
+  ['SEO setup', 'Basic foundation', 'Basic on-page setup', 'Project-based strategy'],
+  ['Admin handover', 'Simple guidance', 'CMS editing guidance', 'Walkthrough and support documentation'],
   ['Revisions', '3 rounds included', '3 rounds included', '3 rounds included'],
 ];
 
 const maintenanceItems = [
-  'System updates',
-  'Security monitoring',
-  'Website backups',
-  'Minor content updates',
-  'Technical support',
+  'System updates and technical upkeep',
+  'Security monitoring and basic protection',
+  'Website backups and recovery readiness',
+  'Minor content and text updates',
+  'Ongoing technical support',
   'Monthly performance review',
 ];
+
+const decisionPoints = [
+  'Choose a package based on your business stage, not only page count.',
+  'Use Starter if you need something sharp, fast, and simple.',
+  'Use Startup Business if you need a stronger service structure and more trust-building content.',
+  'Use Pro if you want a more premium experience, custom sections, and future-ready growth.',
+];
+
+const orderedPackages = [...packages].sort((a, b) => {
+  const order = ['starter-website', 'startup-business', 'pro-website'];
+  return order.indexOf(a.slug) - order.indexOf(b.slug);
+});
 
 export default function ServicesPage() {
   return (
@@ -28,24 +42,24 @@ export default function ServicesPage() {
       <div className="container container-wide page-intro services-page">
         <SectionHeading
           eyebrow="Services & Packages"
-          title="Choose the package that fits your business"
-          text="From lean launch websites to more advanced business builds, each package is designed to move clients clearly from interest to booking."
+          title="Choose the website package that fits your business"
+          text="From lean launch websites to more advanced business builds, every package is designed to make your offer clearer, more premium, and easier for customers to act on."
         />
 
         <div className="services-intro-block">
           <div className="services-intro-copy">
             <span className="eyebrow">Flexible pricing</span>
-            <h3>Choose your currency before you continue</h3>
+            <h3>Choose your currency before you compare</h3>
             <p>
-              We support IDR, NOK, USD, and EUR so the pricing feels clearer from the
-              first click. This creates a smoother buying experience for both local
-              and international clients.
+              We support IDR, NOK, USD, and EUR so you can view the package range in
+              the format that feels most natural to you from the start.
             </p>
 
             <CurrencySwitcher />
 
             <p className="currency-note">
-              Select the currency that matches how you want to view your package range.
+              Pick your preferred currency, compare the package levels, and continue
+              with the option that best matches your business goals.
             </p>
           </div>
 
@@ -53,19 +67,25 @@ export default function ServicesPage() {
             src="/images/services-package.svg"
             alt="Website package visual overview"
             badge="Package overview"
-            title="A cleaner route from package to booking"
-            text="The package page should feel premium, direct, and easy to act on. Users should understand the offer quickly and know exactly what to do next."
+            title="A clearer route from package to inquiry"
+            text="This page should help visitors understand the difference between each package fast, feel confident in the scope, and know exactly what to do next."
             className="services-hero-card"
           />
         </div>
 
         <div className="section-block">
+          <SectionHeading
+            eyebrow="Packages"
+            title="Built for different business stages"
+            text="Start lean, step up when you need more structure, or go more premium when brand, positioning, and scale matter more."
+          />
+
           <div className="services-package-grid">
-            {packages.map((item, index) => (
+            {orderedPackages.map((item) => (
               <PackageCard
                 key={item.slug}
                 {...item}
-                featured={index === 0}
+                featured={item.slug === 'startup-business'}
               />
             ))}
           </div>
@@ -75,7 +95,7 @@ export default function ServicesPage() {
           <SectionHeading
             eyebrow="Comparison"
             title="Quick package comparison"
-            text="A simple overview to help clients decide faster before they continue to booking or cart."
+            text="A simple side-by-side overview to help you decide faster before moving into booking or cart."
           />
 
           <div className="table-wrap">
@@ -104,30 +124,43 @@ export default function ServicesPage() {
         <div className="section-block services-bottom-grid">
           <article className="info-card info-card-tall">
             <span className="eyebrow">Monthly Website Maintenance</span>
-            <h3>IDR 200,000 – 800,000 / month</h3>
+            <h3>Keep the site updated after launch</h3>
             <p>
-              For businesses that want their website to stay polished, updated, and
-              reliable after launch.
+              For businesses that want their website to stay polished, secure, and
+              reliable after the initial launch phase.
             </p>
+
             <ul className="feature-list">
               {maintenanceItems.map((item, index) => (
                 <li key={`${item}-${index}`}>{item}</li>
               ))}
             </ul>
+
+            <p className="currency-note">
+              Maintenance pricing depends on update frequency, website size, and
+              support level.
+            </p>
           </article>
 
           <article className="info-card info-card-tall">
             <span className="eyebrow">Need help choosing?</span>
-            <h3>Book first, decide after</h3>
+            <h3>You do not need to know everything yet</h3>
             <p>
-              Not every client knows the exact package immediately. Start with the
-              booking flow and let us guide the scope based on your goals, pages,
-              business type, and timeline.
+              Many clients are unsure about the exact package at first. That is
+              normal. The best next step is simply to start the conversation and let
+              us guide the scope based on your business, goals, timeline, and page
+              needs.
             </p>
+
+            <ul className="feature-list">
+              {decisionPoints.map((item, index) => (
+                <li key={`${item}-${index}`}>{item}</li>
+              ))}
+            </ul>
 
             <div className="page-cta-row">
               <Link href="/support" className="button button-primary">
-                Get a Booking
+                Book a Consultation
               </Link>
               <Link href="/cart" className="button button-secondary">
                 Open Cart

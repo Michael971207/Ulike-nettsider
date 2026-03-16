@@ -14,6 +14,11 @@ import {
   testimonials,
 } from "@/lib/siteData";
 
+const orderedPackages = [...packages].sort((a, b) => {
+  const order = ["starter-website", "startup-business", "pro-website"];
+  return order.indexOf(a.slug) - order.indexOf(b.slug);
+});
+
 const trustStats = [
   {
     label: "Package tiers",
@@ -107,12 +112,16 @@ export default function HomePage() {
           <div className="hero-copy hero-reveal">
             <span className="eyebrow">Bvolae Studios</span>
 
-            <h1>Premium business websites that make your company feel stronger online.</h1>
+            <h1>
+              Premium business websites that make your company feel stronger
+              online.
+            </h1>
 
             <p className="hero-text">
               We build modern websites for startups, service businesses,
               consultants, and brands that want a cleaner digital presence,
-              stronger trust, and a clearer path from first impression to inquiry.
+              stronger trust, and a clearer path from first impression to
+              inquiry.
             </p>
 
             <p className="hero-text hero-text-secondary">
@@ -177,7 +186,8 @@ export default function HomePage() {
                 <h3>More than a pretty website</h3>
                 <p>
                   The structure is designed to present the business better,
-                  explain the offer faster, and guide visitors into the next step.
+                  explain the offer faster, and guide visitors into the next
+                  step.
                 </p>
               </div>
 
@@ -274,22 +284,39 @@ export default function HomePage() {
       </section>
 
       <section className="section reveal-section">
-        <div className="container split-layout">
-          <div>
+        <div className="container page-intro home-packages-section">
+          <div className="home-packages-head">
             <SectionHeading
               eyebrow="Packages"
               title="Choose a package and preview pricing in multiple currencies"
-              text="The package section gives visitors a clearer way to compare scope, understand the offer, and move naturally into the next step."
+              text="Compare the package levels more clearly, switch currency instantly, and move forward with the option that fits your business stage best."
             />
-            <CurrencySwitcher />
-            <p className="currency-note">
-              Displayed values use estimated conversion for IDR, NOK, USD, and EUR.
-            </p>
+
+            <div className="home-packages-controls">
+              <span className="eyebrow">Flexible pricing</span>
+              <h3>Preview package pricing in your preferred currency</h3>
+              <p>
+                Switch between IDR, NOK, USD, and EUR before you continue. This
+                gives visitors a cleaner way to compare scope and understand the
+                offer.
+              </p>
+
+              <CurrencySwitcher />
+
+              <p className="currency-note">
+                Displayed values use estimated conversion for IDR, NOK, USD, and
+                EUR.
+              </p>
+            </div>
           </div>
 
-          <div className="card-grid three-columns compact-grid">
-            {packages.map((item, index) => (
-              <PackageCard key={item.slug} {...item} featured={index === 0} />
+          <div className="services-package-grid">
+            {orderedPackages.map((item) => (
+              <PackageCard
+                key={item.slug}
+                {...item}
+                featured={item.slug === "startup-business"}
+              />
             ))}
           </div>
         </div>
@@ -347,6 +374,11 @@ export default function HomePage() {
                         ? "_blank"
                         : undefined
                     }
+                    rel={
+                      item.href && item.href.startsWith("http")
+                        ? "noreferrer"
+                        : undefined
+                    }
                   >
                     Visit project
                   </Link>
@@ -401,7 +433,10 @@ export default function HomePage() {
 
           <div className="card-grid three-columns">
             {testimonials.map((item) => (
-              <article className="info-card review-card lift-card" key={item.name}>
+              <article
+                className="info-card review-card lift-card"
+                key={item.name}
+              >
                 <p>“{item.quote}”</p>
                 <h3>{item.name}</h3>
                 <span className="review-company">{item.company}</span>
@@ -415,7 +450,10 @@ export default function HomePage() {
         <div className="container final-cta">
           <div>
             <span className="eyebrow">Ready to move</span>
-            <h2>Pick a package, start an inquiry, or review your cart and move forward.</h2>
+            <h2>
+              Pick a package, start an inquiry, or review your cart and move
+              forward.
+            </h2>
             <p>
               Whether you are launching from zero or replacing an outdated site,
               Bvolae Studios helps you build a website that feels cleaner, more
@@ -424,7 +462,10 @@ export default function HomePage() {
           </div>
 
           <div className="cta-actions">
-            <Link href="/kjop?package=startup-business" className="button button-primary">
+            <Link
+              href="/kjop?package=startup-business"
+              className="button button-primary"
+            >
               View Packages
             </Link>
             <Link href="/support" className="button button-secondary">
