@@ -50,29 +50,6 @@ const expectations = [
   "A cleaner first impression for real clients and leads",
 ];
 
-const processSteps = [
-  {
-    step: "01",
-    title: "Understand the business",
-    text: "We look at what the company offers, who it serves, what feels unclear today, and what kind of online impression the brand should create.",
-  },
-  {
-    step: "02",
-    title: "Shape the structure",
-    text: "We define the most useful pages, service flow, messaging direction, and call-to-action path so the website feels sharper and more intentional.",
-  },
-  {
-    step: "03",
-    title: "Build with polish",
-    text: "The visual system, responsiveness, spacing, and content hierarchy are refined so the final site feels premium and business-ready.",
-  },
-  {
-    step: "04",
-    title: "Prepare the next step",
-    text: "The result should not just look good at launch. It should also be easier to maintain, improve, and scale when the business grows.",
-  },
-];
-
 export default function AboutPage() {
   return (
     <section className="section page-top-space">
@@ -164,15 +141,13 @@ export default function AboutPage() {
             text="The workflow is designed to stay simple enough to move fast, while still producing something that feels much more considered than a basic company site."
           />
 
-          <div className="about-process-grid">
-            {processSteps.map((item) => (
-              <article className="about-process-card" key={item.step}>
-                <span className="section-badge">{item.step}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
+          <ImageCard
+            src="/images/about/about-process.jpg"
+            alt="Bvolae process and structure direction"
+            badge="Process"
+            title="A clearer structure from idea to launch"
+            text="This part of the process is about turning scattered ideas into a cleaner website direction, sharper page hierarchy, and a more polished final experience."
+          />
         </div>
 
         <div className="about-team-block">
